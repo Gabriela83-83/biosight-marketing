@@ -1,0 +1,7 @@
+# Egg, incubation and ongoing care artwork
+
+File: `falcon-lifecycle-care.png`. Generated with the built-in imagegen tool on a transparent background. Displayed in thirds using CSS.
+
+## Prompt
+
+Use case: illustration-story. Asset type: a wide triptych of three separate watercolor illustrations for a premium falconry management website lifecycle timeline. Three equal-width columns on genuinely transparent background, generous empty gutters, each subject fully visible centered in its own third, same visual scale. LEFT: one realistic peregrine falcon egg, warm cream shell with reddish brown speckles, upright with gentle natural shadow. CENTER: a small modern avian egg incubator, simple cream and slate casing with a clear window showing two speckled falcon eggs on a tray, tiny teal indicator, tasteful detailed scientific instrument illustration. RIGHT: an elegant falconry leather glove in muted warm brown with a peregrine falcon perched on it, full bird visible with slate wings, dark hood and malar stripe, ivory barred breast and yellow feet, suggesting ongoing expert care. Style: exquisite natural-history fine ink and soft watercolor, realistic anatomy and materials, cream/slate/sage palette; coordinated with a scientific field-guide illustration of a falcon hatchling, fluffy white eyass and adult peregrine. No text, no numbers, no labels, no circles, no frames, no diagram lines, no cartoon style, no background scene. Ensure each object is contained within its equal third of the canvas.

@@ -1,0 +1,7 @@
+# Falcon lifecycle artwork
+
+File: `falcon-lifecycle.png`. Generated with the built-in imagegen tool, transparent background. Displayed as three CSS background positions without editing the original asset.
+
+## Prompt
+
+Use case: illustration-story. Create a single horizontal triptych asset for an avian falconry website: three separate natural-history watercolor and fine ink illustrations, evenly spaced in three equal columns with generous empty gutters, all isolated on genuinely transparent background. Left: a newly hatched peregrine falcon with damp white down, small anatomically correct dark hooked beak, emerging from a broken pale speckled eggshell. Center: a peregrine falcon eyass, sitting in three-quarter profile, soft ivory white down, dark alert eyes, small dark hooked beak, substantial raptor feet; clearly a baby falcon, not a chicken or songbird. Right: adult peregrine falcon in side profile, slate wings, dark hood and malar stripe, finely barred ivory breast, yellow feet, perched on a tiny branch. Elegant realistic scientific field-guide style, finely detailed, restrained cream/slate/sage palette matching premium natural history artwork. All three subjects fully visible, individually centered within their own equal third of a wide canvas, similar visual size. No text, no labels, no circles, no framing, no diagram lines, no cartoon style, no oversized exaggerated beaks. Transparent background.

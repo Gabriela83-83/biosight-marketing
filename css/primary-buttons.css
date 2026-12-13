@@ -1,0 +1,32 @@
+/* Theme tokens for the shared primary CTA component. */
+html.theme-biosight { --cta-start: #2fd4a0; --cta-mid: #46ddb3; --cta-end: #5de6c6; --cta-text: #0b1a2a; --cta-focus: #5de6c6; }
+html.theme-falcon { --cta-start: #614326; --cta-mid: #80592f; --cta-end: #9f713e; --cta-text: #fff5e5; --cta-focus: #e0b776; }
+html.theme-falcon-light { --cta-start: #744727; --cta-mid: #905b34; --cta-end: #ac7044; --cta-text: #fffaf2; --cta-focus: #744727; }
+html.theme-pearl { --cta-start: #072d29; --cta-mid: #16564d; --cta-end: #2b8073; --cta-text: #ffffff; --cta-focus: #16564d; }
+html.theme-aurora { --cta-start: #261342; --cta-mid: #51347d; --cta-end: #8061b8; --cta-text: #ffffff; --cta-focus: #51347d; }
+html.theme-imperial { --cta-start: #3c0d1d; --cta-mid: #77263f; --cta-end: #b14f70; --cta-text: #ffffff; --cta-focus: #77263f; }
+/* Reusable CTA: inherit palette variables from the active theme/container. */
+html[class][class][class] body :is(.premium-cta,.btn-primary,.header-cta,.footer-cta-primary) {
+ --cta-shadow: color-mix(in srgb, var(--cta-mid) 22%, transparent) !important;
+ display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 12px !important;
+ box-sizing: border-box !important; min-height: 48px !important; max-width: 100% !important; padding: 13px 24px !important;
+ border-radius: 12px !important; border: 1px solid color-mix(in srgb, var(--cta-end) 75%, white) !important;
+ background: linear-gradient(100deg, var(--cta-start), var(--cta-mid) 50%, var(--cta-end)) !important;
+ color: var(--cta-text) !important; font: 600 15px/1.4 'Space Grotesk', system-ui, sans-serif !important;
+ text-decoration: none !important; text-align: center !important; cursor: pointer !important;
+ box-shadow: 0 2px 3px rgb(0 0 0 / .08), 0 6px 16px var(--cta-shadow), inset 0 1px 0 rgb(255 255 255 / .08) !important;
+ transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease !important;
+}
+html[class][class][class] body :is(.premium-cta,.btn-primary,.header-cta,.footer-cta-primary) > svg { width: 16px !important; height: 16px !important; flex: 0 0 auto !important; }
+html[class][class][class] body :is(.premium-cta,.btn-primary,.header-cta,.footer-cta-primary):is(:hover,[data-preview-hover]):not(:disabled,[aria-disabled='true']) {
+ filter: brightness(1.06) !important; transform: translateY(-2px) !important;
+ box-shadow: 0 3px 5px rgb(0 0 0 / .08), 0 10px 22px color-mix(in srgb, var(--cta-mid) 30%, transparent), inset 0 1px 0 rgb(255 255 255 / .1) !important;
+}
+html[class][class][class] body :is(.premium-cta,.btn-primary,.header-cta,.footer-cta-primary):active:not(:disabled,[aria-disabled='true']) { transform: translateY(0) !important; filter: brightness(.98) !important; box-shadow: 0 1px 3px var(--cta-shadow) !important; }
+html[class][class][class] body :is(.premium-cta,.btn-primary,.header-cta,.footer-cta-primary):focus-visible { outline: 3px solid var(--cta-focus) !important; outline-offset: 4px !important; }
+html[class][class][class] body :is(.premium-cta,.btn-primary,.header-cta,.footer-cta-primary):is(:disabled,[aria-disabled='true']) { filter: saturate(.35) !important; opacity: .7 !important; cursor: not-allowed !important; box-shadow: none !important; }
+@media (max-width: 420px) { html[class][class][class] body :is(.premium-cta,.btn-primary,.header-cta,.footer-cta-primary) { padding-inline: 18px !important; } }
+@media (prefers-reduced-motion: reduce) { html[class][class][class] body :is(.premium-cta,.btn-primary,.header-cta,.footer-cta-primary) { transition: none !important; } html[class][class][class] body :is(.premium-cta,.btn-primary,.header-cta,.footer-cta-primary):is(:hover,[data-preview-hover],:active) { transform: none !important; } }
+
+/* Keep arrow colour independent of page-wide span styling. */
+html[class][class][class] body :is(.premium-cta,.btn-primary,.header-cta,.footer-cta-primary) :is(span,svg) { color: var(--cta-text) !important; }

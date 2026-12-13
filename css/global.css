@@ -1,0 +1,308 @@
+/* BioSight marketing shared styles */
+
+:root {
+  --site-width: clamp(1200px, calc(100vw - 520px), 1400px);
+  --content-width: clamp(1120px, calc(100vw - 680px), 1240px);
+  --brand-logo-width: clamp(240px, 36vw, 700px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(34, 124, 132, 0.18), transparent 35%),
+    radial-gradient(circle at 78% 8%, rgba(38, 64, 110, 0.22), transparent 40%),
+    linear-gradient(135deg, #050b14 0%, #0b1a2a 55%, #081528 100%);
+  color: #e7effa;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("../images/stock/biosight-splash.jpg") center / cover no-repeat;
+  opacity: 0.06;
+  z-index: 0;
+  pointer-events: none;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+.page {
+  max-width: var(--site-width);
+  margin: 0 auto;
+  display: grid;
+  gap: 24px;
+}
+
+.page.main-content:has(> .nav:only-child) {
+  padding-top: 32px;
+}
+
+.page.main-content > .nav {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  .page.main-content:has(> .nav:only-child) {
+    width: calc(100% - 48px);
+  }
+}
+
+@media (min-width: 901px) {
+  main.features-page.main-content,
+  main.solutions-page.main-content,
+  main.tutorial-page.main-content,
+  main.pricing-page.main-content,
+  main.about-page.main-content {
+    width: min(var(--site-width), calc(100vw - 48px));
+    max-width: var(--site-width);
+    padding-top: 24px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+  margin-left: clamp(24px, 3vw, 56px);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  flex-wrap: nowrap;
+  font-size: clamp(14px, 0.89vw, 17px);
+  white-space: nowrap;
+}
+
+.nav-links a,
+.nav-links a:visited {
+  color: #e7effa;
+  text-decoration: none !important;
+  font-weight: 500;
+  white-space: nowrap !important;
+  flex: 0 0 auto;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+  text-decoration: none !important;
+}
+
+.nav-links a[aria-current="page"],
+.nav-links a[aria-current="page"]:visited {
+  color: var(--accent);
+}
+
+@media (max-width: 1100px) {
+  .nav {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    row-gap: 14px;
+  }
+
+  .nav-menu {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+
+  .nav-links {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 12px 14px;
+    font-size: 14px;
+  }
+}
+
+.nav-menu > .header-cta,
+.nav-menu > .header-cta:visited,
+.mobile-menu .header-cta,
+.mobile-menu .header-cta:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: clamp(40px, 2.3vw, 44px);
+  padding: clamp(10px, 0.62vw, 12px) clamp(16px, 0.94vw, 18px);
+  border-radius: 12px;
+  text-decoration: none !important;
+  font-size: clamp(14px, 0.83vw, 16px);
+  font-weight: 700;
+  color: #081528 !important;
+  background: linear-gradient(135deg, #2fd4a0, #5de6c6) !important;
+  box-shadow: 0 12px 26px rgba(47, 212, 160, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-menu > .header-cta:hover,
+.mobile-menu .header-cta:hover {
+  transform: translateY(-1px);
+  color: #081528 !important;
+  text-decoration: none !important;
+  box-shadow: 0 16px 30px rgba(47, 212, 160, 0.28);
+}
+
+html[dir="rtl"] .nav {
+  direction: ltr;
+}
+
+html[dir="rtl"] .brand-text {
+  direction: rtl;
+  text-align: left;
+}
+
+html[dir="rtl"] .nav-links,
+html[dir="rtl"] .cta {
+  direction: rtl;
+}
+
+.brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 0 0 auto;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.brand-logo-full {
+  display: block;
+  width: var(--brand-logo-width);
+  height: auto;
+  object-fit: contain;
+}
+
+@media (min-width: 701px) {
+  .brand-logo-full {
+    transform: translateX(-19.15%);
+  }
+}
+
+.brand-text {
+  width: clamp(230px, 18vw, 340px);
+}
+
+.brand-logo-wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.brand-subtitle {
+  font-family: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(12px, 1.05vw, 16px);
+  letter-spacing: 0.105em;
+  text-transform: capitalize;
+  color: var(--muted);
+  margin-top: 6px;
+  width: 100%;
+  text-align: center;
+}
+
+.brand-mark {
+  width: 64px;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.brand-mark::before {
+  display: none;
+}
+
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  position: relative;
+  z-index: 1;
+  filter: none;
+  border-radius: 12px;
+}
+
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0;
+}
+
+.btn,
+.btn:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  cursor: pointer;
+  text-decoration: none !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  text-decoration: none !important;
+}
+
+/* Shared navigation: cropped artwork uses the content container as its reference. */
+.brand { text-decoration: none; max-width: 100%; }
+.brand-logo-full { width: 100%; max-width: 100%; height: auto; transform: none; }
+@media (min-width: 1101px) {
+  .brand { flex: 0 0 40%; }
+}
+@media (max-width: 1100px) {
+  .brand-logo-full { width: min(220px, 100%); }
+}
+
+/* Compact shared header; the SVG view box follows the visible wordmark. */
+html[class] body:has(.nav) { padding-top: 16px; }
+html[class] body .page.main-content:has(> .nav) {
+  width: min(var(--site-width), 100%);
+  padding: 0;
+  gap: 16px;
+}
+html[class] body > main.main-content:is(.features-page, .solutions-page, .tutorial-page, .pricing-page, .about-page, .contact-page) { padding-top: 16px; }
+@media (min-width: 1101px) {
+  html[class] body .nav { flex-wrap: nowrap; align-items: center; justify-content: space-between; }
+  html[class] body .nav-menu { flex-basis: auto; width: auto; margin-left: 24px; justify-content: flex-end; }
+  html[class] body .nav-links { flex-wrap: nowrap; justify-content: flex-end; }
+}
+@media (max-width: 1100px) {
+  html[class] body .nav { margin-top: 48px; }
+}

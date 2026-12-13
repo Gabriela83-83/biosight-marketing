@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../html/">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview · BioSight video library</title>
+  <meta name="description" content="Upcoming BioSight tutorials for falconers and avian care teams: bird records, incubation, husbandry and clinical care.">
+  <meta property="og:title" content="BioSight | Tutorials">
+  <meta property="og:description" content="Upcoming BioSight tutorials covering bird records, incubation, husbandry, facilities and clinical care. Videos are in preparation.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/webp" href="../images/stock/favicon.webp">
+  <script src="../scripts/theme-init.js?v=6"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link href="../fonts.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/theme-switcher.css?v=7">
+  <link rel="stylesheet" href="../css/global.css?v=content-pass-1">
+  <link rel="stylesheet" href="../css/settings-panel.css?v=5">
+  <link rel="stylesheet" href="../css/tutorials.css?v=content-pass-1">
+  <link rel="stylesheet" href="../css/language-switcher.css">
+  <link rel="stylesheet" href="../css/nav-mobile.css?v=header-fix-2">
+  <script src="../scripts/i18n.js" defer></script>
+  <script src="../scripts/language-switcher.js" defer></script>
+  <script src="../scripts/nav-toggle.js" defer></script>
+  <script src="../scripts/theme-switcher.js?v=7" defer></script>
+  <script src="../scripts/settings-panel.js?v=6" defer></script>
+  <link rel="stylesheet" href="../css/site-polish.css?v=5">
+  <link rel="stylesheet" href="../css/themes.css?v=12">
+  <link rel="stylesheet" href="../css/primary-buttons.css?v=1">
+<style>
+/* Preview-only additions; existing theme tokens and card styles are reused. */
+.library-preview .library-heading h2{font-size:clamp(26px,2.5vw,32px);margin:0;line-height:1.25}
+.tutorial-card{scroll-margin-top:24px;display:flex;flex-direction:column}
+.tutorial-cover{aspect-ratio:16/9;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;background:radial-gradient(ellipse at 80% 15%,var(--t-glow),transparent 65%),var(--t-subtle);border-bottom:1px solid var(--t-preview-border);overflow:hidden}
+.cover-number{position:absolute;top:18px;left:20px;font-size:11px;letter-spacing:.12em}
+html[class] body .cover-brand{font-size:32px;font-weight:600;letter-spacing:-.05em;color:var(--t-preview-text)!important}
+html[class] body .cover-category{font-size:12px;color:var(--t-accent)!important}
+.library-preview .demo-content{flex:1;padding:24px}
+.library-preview .demo-meta{align-items:flex-start;gap:10px}
+.library-preview .demo-meta>span:first-child{flex:1;min-width:0;font-size:11px}
+.library-preview .demo-content h3{font-size:22px;line-height:1.3}
+.library-preview .demo-content p{font-size:15px;line-height:1.7}
+.video-meta{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;padding:0 24px}
+.tutorial-transcript{margin:0 24px 24px;font-size:14px}.tutorial-transcript summary{cursor:pointer}.tutorial-transcript div{line-height:1.7}
+.tutorial-card.featured-tutorial{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.tutorial-card.featured-tutorial .tutorial-cover{border-bottom:0}
+@media(max-width:1000px){.tutorial-card.featured-tutorial{grid-template-columns:1fr}}
+@media(max-width:700px){.library-preview .demo-content{padding:22px}.tutorial-cover{aspect-ratio:16/9}.library-preview .library-heading{gap:12px}}
+</style>
+</head>
+<body>
+  <div class="settings-shell">
+    <button class="settings-toggle" type="button" aria-label="Site settings" aria-expanded="false" aria-controls="settings-panel">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3.5"></circle>
+        <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.86l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.86-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.86.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.86l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3.05V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.86-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.55 1Z"></path>
+      </svg>
+    </button>
+    <div class="settings-panel" id="settings-panel" hidden>
+      <div class="settings-row">
+        <span class="settings-label">Theme</span>
+        <div class="settings-slot" data-settings-slot="theme"></div>
+      </div>
+      <div class="settings-row">
+        <span class="settings-label">Language</span>
+        <div class="settings-slot" data-settings-slot="language"></div>
+      </div>
+</div>
+  </div>
+
+  <div class="page main-content">
+    <header class="nav">
+      <a class="brand" href="home.html" aria-label="BioSight home">
+        <img class="brand-logo-full" src="../images/stock/biosight-header-logo.svg" alt="BioSight" />
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="nav-toggle-label">Menu</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div class="nav-menu">
+        <nav class="nav-links" id="primary-nav" aria-label="Primary">
+          <a href="home.html">Home</a>
+          <a href="features.html">Features</a>
+          <a href="solutions.html">Solutions</a>
+          <a href="tutorials.html" aria-current="page">Tutorials</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <main class="tutorial-page main-content library-preview">
+<section class="tutorial-hero" aria-labelledby="tutorial-title" data-theme-panel>
+<p class="eyebrow">BioSight video library</p>
+<h1 id="tutorial-title">See BioSight in use.</h1>
+<p>Practical tutorials for falconers and avian care teams. We’re recording the videos below and will add each one as it becomes available.</p>
+</section>
+<!-- Once Getting started is published, feature that same card here in the
+     featured-tutorial slot; do not duplicate the recording in the grid. -->
+<section class="demo-library" id="upcoming-tutorials" aria-labelledby="library-title">
+<div class="library-heading"><h2 id="library-title">Explore the workflows</h2><p>Six topics, from first records to ongoing care.</p></div>
+<div class="demo-grid">
+<article class="demo-card tutorial-card" id="getting-started" aria-labelledby="getting-started-title" data-theme-surface="dark">
+<div class="tutorial-cover" aria-hidden="true"><span class="cover-number">01</span><span class="cover-brand">BioSight</span><span class="cover-category">Getting started</span></div>
+<div class="demo-content"><div class="demo-meta"><span>Getting started</span><span class="coming-soon">Coming soon</span></div>
+<h3 id="getting-started-title">Getting started with BioSight</h3><p>Learn how to find a bird and navigate its record.</p></div>
+</article>
+<article class="demo-card tutorial-card" id="breeding-incubation" aria-labelledby="breeding-incubation-title" data-theme-surface="dark">
+<div class="tutorial-cover" aria-hidden="true"><span class="cover-number">02</span><span class="cover-brand">BioSight</span><span class="cover-category">Breeding &amp; incubation</span></div>
+<div class="demo-content"><div class="demo-meta"><span>Breeding &amp; incubation</span><span class="coming-soon">Coming soon</span></div>
+<h3 id="breeding-incubation-title">Follow an egg from parentage to hatch</h3><p>Learn how to review parentage, record incubation checks and add hatch outcomes.</p></div>
+</article>
+<article class="demo-card tutorial-card" id="bird-records" aria-labelledby="bird-records-title" data-theme-surface="dark">
+<div class="tutorial-cover" aria-hidden="true"><span class="cover-number">03</span><span class="cover-brand">BioSight</span><span class="cover-category">Bird records &amp; husbandry</span></div>
+<div class="demo-content"><div class="demo-meta"><span>Bird records &amp; husbandry</span><span class="coming-soon">Coming soon</span></div>
+<h3 id="bird-records-title">Record feeding, weights and observations</h3><p>Learn how to add daily care entries to a bird’s record.</p></div>
+</article>
+<article class="demo-card tutorial-card" id="enclosures-environment" aria-labelledby="enclosures-environment-title" data-theme-surface="dark">
+<div class="tutorial-cover" aria-hidden="true"><span class="cover-number">04</span><span class="cover-brand">BioSight</span><span class="cover-category">Enclosures &amp; environment</span></div>
+<div class="demo-content"><div class="demo-meta"><span>Enclosures &amp; environment</span><span class="coming-soon">Coming soon</span></div>
+<h3 id="enclosures-environment-title">Review enclosures and bird movements</h3><p>Learn how to check occupancy, follow movements and review environmental profiles.</p></div>
+</article>
+<article class="demo-card tutorial-card" id="clinical-care" aria-labelledby="clinical-care-title" data-theme-surface="dark">
+<div class="tutorial-cover" aria-hidden="true"><span class="cover-number">05</span><span class="cover-brand">BioSight</span><span class="cover-category">Veterinary &amp; clinical</span></div>
+<div class="demo-content"><div class="demo-meta"><span>Veterinary &amp; clinical</span><span class="coming-soon">Coming soon</span></div>
+<h3 id="clinical-care-title">Review a patient and record an examination</h3><p>Learn how to review a bird’s history and record clinical observations.</p></div>
+</article>
+<article class="demo-card tutorial-card" id="diagnostics-laboratory" aria-labelledby="diagnostics-laboratory-title" data-theme-surface="dark">
+<div class="tutorial-cover" aria-hidden="true"><span class="cover-number">06</span><span class="cover-brand">BioSight</span><span class="cover-category">Diagnostics &amp; laboratory</span></div>
+<div class="demo-content"><div class="demo-meta"><span>Diagnostics &amp; laboratory</span><span class="coming-soon">Coming soon</span></div>
+<h3 id="diagnostics-laboratory-title">Follow an investigation from request to report</h3><p>Learn how imaging and laboratory studies link requests, findings and reports to the patient.</p></div>
+</article>
+</div></section>
+<!-- Publication template. Populate only with the user's actual recording and
+     verified duration, caption file(s) and transcript. Hosting is undecided.
+     Replace that card's cover with this populated media, remove Coming soon,
+     and retain the card's permanent ID. A hosted player may replace native
+     video only if it provides equivalent keyboard and caption controls. -->
+<template id="published-video-template">
+<div class="tutorial-media"><video class="tutorial-video" controls playsinline preload="none"><track kind="captions" srclang="en" label="English"></video></div>
+<p class="video-meta"><span data-duration></span><span data-caption-status></span></p>
+<details class="tutorial-transcript"><summary>Read transcript</summary><div data-transcript></div></details>
+</template>
+</main>
+  <footer class="site-footer">
+    <div class="footer-brand"><a href="home.html" aria-label="Biosight home">Biosight<span aria-hidden="true">.</span></a><p>Specialist avian management.<br>From the first record to lifelong care.</p></div>
+    <nav class="footer-nav" aria-label="Footer"><a href="features.html">Features</a><a href="solutions.html">Solutions</a><a href="tutorials.html">Tutorials</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy & site information</a></nav>
+    <div class="footer-bottom"><span>© 2026 Biosight</span></div>
+  </footer>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Primary">
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="features.html">Features</a>
+      <a href="solutions.html">Solutions</a>
+      <a href="tutorials.html" aria-current="page">Tutorials</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div></nav>
+</body>
+</html>

@@ -1,0 +1,169 @@
+/* ===============================
+   Toggle Button
+================================ */
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--nav-toggle-size, 44px);
+  height: var(--nav-toggle-size, 44px);
+  border-radius: 12px;
+  border: 1px solid var(--nav-toggle-border, #ccc);
+  background: var(--nav-toggle-bg, #fff);
+  color: var(--nav-toggle-text, #000);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-toggle:hover {
+  border-color: rgba(47, 212, 160, 0.55);
+}
+
+.nav-toggle:focus-visible {
+  outline: 2px solid rgba(47, 212, 160, 0.7);
+  outline-offset: 2px;
+}
+
+.nav-toggle svg {
+  width: 22px;
+  height: 22px;
+}
+
+.nav-toggle-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* ===============================
+   Base layering
+================================ */
+
+.main-content {
+  position: relative;
+  z-index: 1;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+/* ===============================
+   Mobile styles
+================================ */
+
+@media (max-width: 1100px) {
+
+  .nav {
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 56px;
+  }
+
+  .brand {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    overflow: hidden;
+  }
+
+  .brand-mark {
+    margin: 0 auto;
+  }
+
+  .brand-text,
+  .brand-logo-wordmark,
+  .brand-subtitle {
+    text-align: center;
+  }
+
+  /* Show toggle */
+  .nav-toggle {
+    display: inline-flex;
+    position: fixed;
+    top: var(--nav-toggle-top, 72px);
+    right: var(--nav-toggle-offset, 12px);
+    z-index: 1100;
+  }
+
+  /* Hide desktop links */
+  .nav .nav-links,
+  .nav .cta,
+  .nav .header-cta {
+    display: none;
+  }
+
+  /* ===============================
+     Mobile Menu Overlay
+  ================================ */
+
+  html[class*="theme-"] body > .mobile-menu {
+    position: fixed;
+    z-index: 1200;
+  }
+
+  .mobile-menu {
+  position: fixed;
+  top: calc(var(--nav-toggle-top, 72px) + var(--nav-toggle-size, 44px) + 8px);
+  right: var(--nav-toggle-offset, 12px);
+
+  width: 150px;
+  height: auto;
+  max-height: 70vh;
+  border-radius: 24px 0 0 24px;
+
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+
+  padding: 24px 18px;
+  background: var(--panel, #fff);
+  box-shadow: var(--shadow-soft, rgba(0, 0, 0, 0.1) 0px 8px 16px);
+
+  z-index: 1000;
+
+  transform: translateX(100%);
+  transition: transform 0.3s ease, opacity 0.2s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mobile-menu.open {
+  display: flex;
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+  .mobile-menu .nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    text-align: right;
+  }
+
+  .mobile-menu .cta,
+  .mobile-menu .header-cta {
+    justify-content: flex-end;
+    min-height: 36px;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  body > .mobile-menu {
+    width: min(260px, calc(100vw - 24px));
+  }
+
+  .language-switcher {
+    top: 12px;
+    right: 12px;
+  }
+}

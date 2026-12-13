@@ -1,0 +1,22 @@
+/* Reusable CTA: inherit palette variables from the active theme/container. */
+.premium-cta {
+ --cta-shadow: color-mix(in srgb, var(--cta-mid) 22%, transparent);
+ display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+ box-sizing: border-box; min-height: 48px; max-width: 100%; padding: 13px 24px;
+ border-radius: 12px; border: 1px solid color-mix(in srgb, var(--cta-end) 75%, white);
+ background: linear-gradient(100deg, var(--cta-start), var(--cta-mid) 50%, var(--cta-end));
+ color: var(--cta-text); font: 600 15px/1.4 'Space Grotesk', system-ui, sans-serif;
+ text-decoration: none; text-align: center; cursor: pointer;
+ box-shadow: 0 2px 3px rgb(0 0 0 / .08), 0 6px 16px var(--cta-shadow), inset 0 1px 0 rgb(255 255 255 / .08);
+ transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+}
+.premium-cta > svg { width: 16px; height: 16px; flex: 0 0 auto; }
+.premium-cta:is(:hover,.preview-hover):not(:disabled,[aria-disabled='true']) {
+ filter: brightness(1.06); transform: translateY(-2px);
+ box-shadow: 0 3px 5px rgb(0 0 0 / .08), 0 10px 22px color-mix(in srgb, var(--cta-mid) 30%, transparent), inset 0 1px 0 rgb(255 255 255 / .1);
+}
+.premium-cta:active:not(:disabled,[aria-disabled='true']) { transform: translateY(0); filter: brightness(.98); box-shadow: 0 1px 3px var(--cta-shadow); }
+.premium-cta:focus-visible { outline: 3px solid var(--cta-focus); outline-offset: 4px; }
+.premium-cta:is(:disabled,[aria-disabled='true']) { filter: saturate(.35); opacity: .7; cursor: not-allowed; box-shadow: none; }
+@media (max-width: 420px) { .premium-cta { padding-inline: 18px; } }
+@media (prefers-reduced-motion: reduce) { .premium-cta { transition: none; } .premium-cta:is(:hover,.preview-hover,:active) { transform: none; } }

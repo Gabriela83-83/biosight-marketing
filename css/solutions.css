@@ -1,0 +1,142 @@
+/* Solutions: shared avian records, shown through the teams who use them. */
+body { min-height: 100vh; padding: 32px 24px 48px; }
+.solutions-page { max-width: var(--site-width); margin: 0 auto; display: grid; gap: 24px; }
+html[class] main.solutions-page.main-content { width: 100%; padding: 24px 0 0; }
+.solutions-hero, .solution-row, .connected-history, .footer-cta { padding: 40px; border: 1px solid var(--stroke); border-radius: 22px; min-width: 0; }
+html[class] .solutions-hero, html[class] .solution-row, html[class] .connected-history, html[class] .footer-cta { background: #0d1a27; }
+.solutions-hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 40px; }
+.hero-text, .solution-copy { min-width: 0; }
+html[class] .solutions-page .eyebrow { color: #8bf2d2; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; line-height: 1.6; margin: 0 0 18px; }
+.solutions-hero h1 { font-size: clamp(38px,4vw,54px); line-height: 1.1; letter-spacing: -.03em; margin: 0 0 24px; }
+.hero-text > p:not(.eyebrow) { color: var(--muted); font-size: 17px; line-height: 1.7; max-width: 480px; margin: 0; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 30px; }
+.btn, .btn:visited { display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; min-height: 46px; border-radius: 12px; font-size: 15px; font-weight: 700; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.btn-primary, .btn-primary:visited { color: #0b1a2a; background: linear-gradient(135deg,#2fd4a0,#5de6c6); box-shadow: 0 10px 28px rgba(47,212,160,.18); }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(47,212,160,.25); }
+.text-link, .text-link:visited { text-decoration: none; color: #d6e4ef; font-size: 14px; line-height: 1.6; }
+.text-link > span { display: inline-block; margin-left: 5px; transition: transform .2s; }
+.text-link:hover > span { transform: translateX(3px); }
+a:focus-visible { outline: 2px solid #2fd4a0; outline-offset: 5px; border-radius: 4px; }
+.hero-illustration { display: grid; justify-items: center; min-width: 0; background: radial-gradient(ellipse,rgba(47,212,160,.08),transparent 70%); padding: 12px 0; }
+.illustration-label { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #8bf2d2; text-align: center; line-height: 1.6; }
+.hero-illustration img { display: block; width: 100%; max-width: 390px; height: auto; margin: 24px 0; }
+.hero-team-labels { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.hero-team-labels span { font-size: 13px; color: #b7d9ce; padding: 6px 10px; border: 1px solid rgba(47,212,160,.2); border-radius: 7px; background: rgba(47,212,160,.04); }
+.audience-nav { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; scroll-margin-top: 24px; }
+.audience-nav a { display: flex; align-items: center; gap: 10px; padding: 18px 16px; border: 1px solid var(--stroke); border-radius: 12px; font-size: 14px; color: #d6e4ef; text-decoration: none; background: #0b1622; line-height: 1.5; transition: border-color .2s; }
+.audience-nav a:hover { border-color: rgba(47,212,160,.5); }
+.audience-nav a > span { color: #8bf2d2; font-size: 10px; }
+.audience-nav b { font-size: 14px; color: #8bf2d2; font-weight: 400; margin-left: auto; }
+.solution-row { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; scroll-margin-top: 24px; }
+.solution-copy h2, .connected-history h2, .footer-cta h2 { font-size: clamp(28px,3vw,36px); line-height: 1.15; letter-spacing: -.025em; margin: 0 0 20px; }
+.solution-copy > p:not(.eyebrow), .connected-history p, .footer-cta p:not(.eyebrow) { font-size: 16px; color: var(--muted); line-height: 1.7; margin: 0; }
+.solution-benefits { list-style: none; display: grid; gap: 13px; padding: 0; margin: 24px 0 28px; }
+.solution-benefits li { display: flex; gap: 10px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.solution-benefits li::before { content: '✓'; color: #8bf2d2; }
+.mint-link, .mint-link:visited { color: #8bf2d2; }
+.solution-reverse .solution-copy { grid-column: 2; grid-row: 1; }
+.solution-reverse .solution-visual { grid-column: 1; grid-row: 1; }
+.solution-visual { padding: 24px; background: #0b1622; border: 1px solid rgba(159,178,200,.2); border-radius: 18px; min-width: 0; color: #e7effa; box-shadow: 0 16px 40px rgba(0,0,0,.14); }
+.visual-topline { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; color: #a9bdd0; }
+.example-badge { font-size: 11px; padding: 4px 7px; border: 1px solid rgba(159,178,200,.22); border-radius: 5px; line-height: 1.5; }
+.visual-foot { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(159,178,200,.16); font-size: 13px; line-height: 1.6; color: #a9bdd0; }
+.visual-foot > span { color: #8bf2d2; margin-right: 5px; }
+.breeding-stages { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 36px 0; }
+.breeding-stages > div { display: grid; justify-items: center; text-align: center; align-content: start; }
+.lifecycle-art { display: block; width: 82px; height: 108px; background-image: url('../images/illustrations/falcon-lifecycle.webp'); background-size: 300% 100%; background-repeat: no-repeat; margin-bottom: 20px; }
+.egg-art { background-image: url('../images/illustrations/falcon-lifecycle-care.webp'); background-position: left center; background-size: 300% 100%; width: 108px; }
+.hatch-art { background-position: left center; }
+.eyass-art { background-position: center; }
+.breeding-stages strong { font-size: 18px; line-height: 1.4; margin-bottom: 8px; }
+.breeding-stages div > span:last-child { color: #a9bdd0; font-size: 13px; line-height: 1.5; }
+.hybrid-art { display: block; aspect-ratio: 3 / 4; background-image: url('../images/illustrations/gyr-saker-falcons.webp'); background-size: 200% 100%; background-repeat: no-repeat; }
+.brown-art { background-position: right center; }
+.pale-art { background-position: left center; }
+.bird-identity { display: flex; align-items: center; gap: 22px; padding: 26px 0; }
+.bird-identity .hybrid-art { width: 96px; flex-shrink: 0; }
+.bird-identity > div { display: grid; gap: 9px; min-width: 0; }
+.bird-id { font-size: 12px; color: #a9bdd0; }
+.bird-identity strong { font-size: 23px; line-height: 1.3; }
+.bird-identity div > span:last-child { font-size: 14px; color: #a9bdd0; line-height: 1.6; }
+.care-entries { border-top: 1px solid rgba(159,178,200,.16); }
+.care-entries > div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 16px 0; border-bottom: 1px solid rgba(159,178,200,.1); line-height: 1.5; }
+.care-entries strong { font-size: 16px; font-weight: 500; }
+.care-entries span { font-size: 14px; color: #a9bdd0; }
+.clinical-context { list-style: none; display: grid; gap: 24px; padding: 24px 0 0; margin: 0; border-top: 1px solid rgba(159,178,200,.16); }
+.clinical-context li { display: flex; gap: 14px; position: relative; }
+.clinical-context li > span { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #2b514a; border-radius: 50%; color: #8bf2d2; font-size: 12px; flex-shrink: 0; }
+.clinical-context li:not(:last-child)::after { content: ''; position: absolute; width: 1px; background: #2b514a; left: 16px; top: 34px; bottom: -24px; }
+.clinical-context strong { display: block; font-size: 17px; line-height: 1.4; font-weight: 500; margin-bottom: 6px; }
+.clinical-context div > span { color: #a9bdd0; font-size: 14px; line-height: 1.6; }
+.team-network { margin-top: 20px; }
+.network-centre { display: grid; justify-items: center; gap: 14px; }
+.network-centre .hybrid-art { width: 95px; }
+.network-centre strong { font-size: 18px; }
+.network-teams { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; padding-top: 32px; position: relative; margin-top: 16px; }
+.network-teams::before { content: ''; position: absolute; top: 16px; left: 16%; right: 16%; height: 1px; background: #315952; }
+.network-centre::after { content: ''; position: absolute; width: 1px; height: 32px; background: #315952; }
+.network-centre { position: relative; }
+.network-centre::after { top: 100%; }
+.network-teams span { font-size: 13px; text-align: center; padding: 12px 5px; border: 1px solid #315952; border-radius: 7px; position: relative; }
+.network-teams span::before { content: ''; position: absolute; height: 16px; width: 1px; background: #315952; top: -17px; left: 50%; }
+.organisation-languages { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+.organisation-languages span { color: #8bf2d2; background: rgba(47,212,160,.05); border-radius: 6px; padding: 6px 10px; font-size: 13px; }
+.organisation-languages span[lang='ar'] { font-family: Tahoma,Arial,sans-serif; }
+.connected-history { display: grid; gap: 32px; }
+.connected-history > div:first-child { max-width: 700px; }
+.history-thread { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px; }
+.history-thread > div { border-top: 1px solid rgba(47,212,160,.3); padding-top: 20px; }
+.history-thread div > span { font-size: 11px; color: #8bf2d2; }
+.history-thread strong { display: block; font-size: 19px; line-height: 1.4; margin: 14px 0 10px; }
+.history-thread p { font-size: 15px; }
+.footer-cta { display: flex; justify-content: space-between; align-items: center; gap: 36px; }
+.footer-cta > div { max-width: 650px; }
+.footer-cta .btn { flex-shrink: 0; }
+html.theme-pearl .solutions-hero, html.theme-falcon-light .solutions-hero,
+html.theme-pearl .solution-row, html.theme-falcon-light .solution-row,
+html.theme-pearl .connected-history, html.theme-falcon-light .connected-history,
+html.theme-pearl .footer-cta, html.theme-falcon-light .footer-cta { background: var(--panel); }
+html.theme-pearl .solutions-page .eyebrow, html.theme-falcon-light .solutions-page .eyebrow,
+html.theme-pearl .mint-link, html.theme-falcon-light .mint-link,
+html.theme-pearl .history-thread div > span, html.theme-falcon-light .history-thread div > span { color: #167b62; }
+html.theme-pearl .hero-actions .text-link, html.theme-falcon-light .hero-actions .text-link { color: #2c3b34; }
+@media (max-width: 1000px) {
+ .solutions-hero, .solution-row { grid-template-columns: 1fr; gap: 32px; }
+ .hero-illustration { width: 100%; max-width: 500px; justify-self: center; }
+ .solution-visual { max-width: 600px; width: 100%; justify-self: center; }
+ .solution-reverse .solution-copy, .solution-reverse .solution-visual { grid-column: auto; grid-row: auto; }
+ .audience-nav { grid-template-columns: 1fr 1fr; }
+ .footer-cta { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 700px) {
+ body { padding: 20px 14px 32px; }
+ .solutions-hero, .solution-row, .connected-history, .footer-cta { padding: 26px 20px; }
+ .solutions-hero h1 { font-size: clamp(34px,8vw,44px); }
+ .solution-visual { padding: 18px; }
+ .audience-nav { gap: 10px; }
+ .audience-nav a { padding: 14px 10px; gap: 7px; font-size: 13px; }
+ .breeding-stages { gap: 8px; margin: 28px 0; }
+ .lifecycle-art { width: 60px; height: 80px; }
+ .egg-art { width: 80px; }
+ .breeding-stages strong { font-size: 17px; }
+ .breeding-stages div > span:last-child { font-size: 12px; }
+ .bird-identity { gap: 14px; }
+ .bird-identity .hybrid-art { width: 66px; }
+ .bird-identity strong { font-size: 20px; }
+ .care-entries > div { grid-template-columns: 1fr; gap: 5px; }
+ .network-teams { gap: 7px; }
+ .network-teams span { font-size: 12px; }
+ .history-thread { grid-template-columns: 1fr; gap: 24px; }
+ .hero-actions { gap: 18px; }
+ .visual-topline { flex-wrap: wrap; }
+}
+@media (max-width: 360px) {
+ .audience-nav { grid-template-columns: 1fr; }
+ .bird-identity { flex-direction: column; align-items: flex-start; }
+ .breeding-stages { grid-template-columns: 1fr; gap: 26px; }
+ .lifecycle-art { width: 82px; height: 108px; margin-bottom: 12px; }
+ .egg-art { width: 108px; }
+ .network-teams { grid-template-columns: 1fr; gap: 10px; }
+ .network-teams::before, .network-teams span::before, .network-centre::after { display: none; }
+ .network-teams { padding-top: 0; }
+}

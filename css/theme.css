@@ -1,0 +1,37 @@
+:root {
+  color-scheme: dark;
+  --ink: #040a15;
+  --panel: #0b1424;
+  --panel-2: #0a1120;
+  --panel-soft: rgba(5, 15, 30, 0.7);
+  --panel-soft-2: rgba(11, 20, 36, 0.7);
+  --muted: #9fb2c8;
+  --accent: #2fd4a0;
+  --accent-2: #e6c89a;
+  --stroke: rgba(255, 255, 255, 0.08);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+  --hero-bg: radial-gradient(circle at 100% 0%, rgba(230, 200, 154, 0.28), transparent 45%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(230, 200, 154, 0.05));
+  --screen-bg: linear-gradient(150deg, rgba(12, 22, 36, 0.88), rgba(10, 18, 30, 0.96));
+  --grid-panel-bg: linear-gradient(145deg, rgba(11, 20, 36, 0.8), rgba(8, 18, 33, 0.4));
+  --nav-toggle-bg: rgba(6, 14, 24, 0.65);
+  --nav-toggle-border: rgba(255, 255, 255, 0.18);
+  --nav-toggle-text: #e7effa;
+  --nav-toggle-size: 44px;
+  --nav-toggle-offset: 12px;
+  --nav-toggle-top: 72px;
+  --sand-50: #fbf7f1;
+  --sand-100: #f2e8d7;
+  --sand-200: #e6d1b6;
+  --ember-500: #f06c1b;
+  --ember-600: #de5a0f;
+  --ember-700: #b94b0e;
+  --olive-700: #2a3a31;
+  --ink-900: #0d1411;
+  --ink-700: #2c3b34;
+  --glass: rgba(18, 24, 22, 0.6);
+  --glass-strong: rgba(18, 24, 22, 0.82);
+  --card: rgba(255, 255, 255, 0.94);
+  --shadow-strong: 0 24px 60px rgba(8, 12, 10, 0.35);
+  --shadow-soft: 0 10px 30px rgba(15, 18, 16, 0.2);
+}

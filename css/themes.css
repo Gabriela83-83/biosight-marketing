@@ -1,0 +1,119 @@
+/* Final theme skin. Colour overrides intentionally replace historical page-local
+   literals; layout and typography sizes continue to come from each page. */
+html[class] {
+ --panel: var(--t-panel); --panel-2: var(--t-subtle); --panel-soft: var(--t-subtle); --panel-soft-2: var(--t-subtle);
+ --muted: var(--t-muted); --stroke: var(--t-border); --accent: var(--t-accent);
+ --ink-900: var(--t-text); --ink-700: var(--t-muted); --glass: var(--t-panel); --glass-strong: var(--t-panel);
+ --shadow: var(--t-shadow); --shadow-soft: var(--t-shadow);
+ --scope-text: var(--t-text); --scope-muted: var(--t-muted);
+}
+html[class] body { background: radial-gradient(ellipse at 15% 0%,var(--t-glow),transparent 45%),var(--t-page) !important; color: var(--t-text) !important; }
+/* Reuse the original falcon image; luminosity blending takes its colour from
+   the selected theme while keeping the same artwork and composition. */
+html[class] { --falcon-backdrop-opacity: .14; }
+html:is(.theme-falcon-light,.theme-pearl,.theme-aurora,.theme-imperial) { --falcon-backdrop-opacity: .10; }
+html[class] body::before {
+ content: ""; display: block; position: fixed; inset: 0;
+ background: var(--t-accent) url('../images/stock/biosight-splash.jpg') center / cover no-repeat;
+ background-blend-mode: luminosity;
+ opacity: var(--falcon-backdrop-opacity); z-index: 0; pointer-events: none;
+}
+html[class] [data-theme-panel] { background: var(--t-panel) !important; border-color: var(--t-border) !important; box-shadow: var(--t-shadow) !important; color: var(--t-text) !important; }
+html[class] [data-theme-surface] {
+ --scope-text: var(--t-preview-text); --scope-muted: var(--t-preview-muted);
+ --muted: var(--t-preview-muted);
+ background: var(--t-preview) !important; color: var(--t-preview-text) !important;
+ border-color: var(--t-preview-border) !important; box-shadow: none !important;
+}
+html[class] body :is(h1,h2,h3,h4,strong) { color: var(--scope-text) !important; text-shadow: none !important; }
+html[class] body :is(p,li,label,figcaption,span) { color: var(--scope-muted) !important; }
+html[class] body :is(.eyebrow,.section-eyebrow,.hero-eyebrow,.visual-eyebrow,.hero-art-label,.illustration-label,.site-eyebrow,.text-link,.mint-link,.feature-text-link,.hero-explore,.section-link,.node-index,.stage-marker,.value-number,.access-number,.environment-dot,.mint-check,.ai-availability,.site-footer .footer-brand a span,.demo-foot > span,.visual-foot > span,.profile-note > span,.preview-history > span,.clinical-record-footer > span,.event-marker,.timeline-number,.patient-timeline li > span,.clinical-context li > span,.history-thread div > span,.enquiry-topics li > span,.profile-milestones .milestone-active,.linked-label,.demo-number,.placeholder-play,.support-step) { color: var(--t-accent) !important; }
+html[class] body :is(.btn-primary,.btn-primary:visited,.header-cta,.header-cta:visited,.footer-cta-primary,.footer-cta-primary:visited) {
+ background: linear-gradient(135deg,var(--t-button-start),var(--t-button-end)) !important; color: var(--t-on-accent) !important; border: 1px solid var(--t-accent) !important; box-shadow: none !important;
+}
+html[class] body :is(.btn-primary,.header-cta,.footer-cta-primary) span { color: var(--t-on-accent) !important; }
+html[class] body :is(.btn-secondary,.btn-ghost,.footer-cta-secondary) { background: linear-gradient(135deg,var(--t-subtle),var(--t-panel)) !important; color: var(--t-text) !important; border: 1px solid var(--t-border) !important; box-shadow: none !important; }
+html[class] body :is(.btn,.header-cta,.footer-cta-action):hover { filter: brightness(.94); }
+html[class] body :is(.chip-row > span,.operations-strip > span,.hero-team-labels > span,.language-chip,.access-languages p span,.organisation-languages span,.savings-badge,.library-status,.preview-stages span,.profile-sample,.demo-badge,.example-badge,.coming-soon,.preview-tag,.event-status,.facility-metrics span,.support-step) { color: var(--t-accent) !important; background: var(--t-soft) !important; border-color: var(--t-border) !important; }
+html[class] body :is(.profile-sample,.demo-badge,.example-badge,.coming-soon,.preview-tag) { color: var(--scope-muted) !important; background: transparent !important; }
+html[class] body :is(.person-initial,.stage-marker,.stage-illustration,.event-marker,.timeline-number,.clinical-context li > span,.placeholder-play) { color: var(--t-accent) !important; border-color: var(--t-border) !important; background-color: var(--t-subtle) !important; }
+html[class] body .stage-artwork { background: transparent !important; border-color: transparent !important; }
+html[class] body :is(.brand-logo-full) { filter: none; }
+html:is(.theme-falcon-light,.theme-pearl,.theme-aurora,.theme-imperial) .brand-logo-full { filter: brightness(0) saturate(100%) !important; }
+html[class] body :is(nav a,.footer-brand a) { color: var(--t-text) !important; }
+html[class] body :is(nav a:hover,nav a[aria-current='page']) { color: var(--t-accent) !important; }
+html[class] body :is(.footer-nav a,.footer-bottom,.footer-bottom span) { color: var(--t-muted) !important; }
+html[class] body .audience-nav { background: transparent !important; }
+html[class] body .audience-nav a { background: var(--t-preview) !important; border-color: var(--t-preview-border) !important; }
+html[class] body :is(.record-node,.record-bird,.enclosure-map > div,.facility-bird,.environment-profile,.ai-tools > div,.enquiry-preview,.diagnostic-area,.demo-placeholder,.clinical-flow,.mini-browser,.site-branch,.site-hub) { background-color: var(--t-preview) !important; color: var(--t-preview-text) !important; border-color: var(--t-preview-border) !important; }
+html[class] body .record-map { background: transparent !important; }
+html[class] body :is(.record-bird,.record-node,.clinical-patient,.sample-document,.imaging-document) :is(strong,span) { color: var(--scope-text) !important; }
+html[class] body :is(.record-node > span:last-child,.record-bird > span:last-child,.sample-document div > span,.imaging-document div > span,.clinical-patient div > span) { color: var(--scope-muted) !important; }
+html[class] body .demo-placeholder { background: radial-gradient(ellipse at center,var(--t-glow),transparent 70%),var(--t-preview) !important; }
+html[class] body :is(.record-connections path,.chart-grid,.profile-grid,.demo-chart > path:first-child) { stroke: var(--t-preview-border); }
+html[class] body :is(svg path[stroke='#2fd4a0'],svg path[stroke="#2fd4a0"]) { stroke: var(--t-accent); }
+html[class] body svg g[fill='#2fd4a0'] { fill: var(--t-accent); }
+html[class] body svg stop[stop-color='#2fd4a0'] { stop-color: var(--t-accent); }
+html[class] body .profile-axis { fill: var(--t-preview-muted); }
+html[class] body :is(.enclosure-line,.preview-dot,.ai-availability > span,.environment-dot,.library-status > span,.mini-content > i:first-child) { background: var(--t-accent) !important; }
+html[class] body :is(.mini-toolbar,.mini-sidebar,.mini-content i) { background: var(--t-subtle) !important; border-color: var(--t-border) !important; }
+html[class] body :is(.visual-orbit,.record-node,.site-hub,.site-branch,.support-step,.network-teams span,.access-grid > div,.history-thread > div,.values-grid article,.demo-foot,.visual-foot,.profile-note,.profile-chart-heading,.clinical-patient,.clinical-record-footer,.care-entries,.care-entries > div,.patient-identity,.person-focus,.form-heading > p,.email-placeholder,.site-footer,.footer-bottom,.form-notice) { border-color: var(--t-border) !important; }
+html[class] body :is(.falcon-glow,.feature-hero-art,.hero-art) { background: radial-gradient(ellipse,var(--t-glow),transparent 70%) !important; }
+html[class] body :is(.person-card,.annual-card) { background: radial-gradient(ellipse at 100% 0%,var(--t-glow),transparent 65%),var(--t-preview) !important; }
+html[class] body :is(.contact-falcon,.hybrid-portrait,.hybrid-art,.watercolor,.lifecycle-art,.falcon-art) { background-color: transparent !important; }
+html[class] body :is(.field input,.field select,.field textarea) { color: var(--t-preview-text); background: var(--t-preview); border-color: var(--t-preview-border); color-scheme: inherit; }
+html[class] body :is(.field input,.field textarea)::placeholder { color: var(--t-preview-muted); }
+html[class] body #enquiry-summary { color: var(--t-preview-text); }
+html[class] body :is(.settings-panel,.mobile-menu) { background: var(--t-panel) !important; color: var(--t-text) !important; border-color: var(--t-border) !important; box-shadow: var(--t-shadow) !important; }
+html[class] body :is(.settings-toggle,.nav-toggle,.settings-panel .theme-selector,.settings-panel .language-selector) { color: var(--t-text); background: var(--t-panel); border-color: var(--t-border); box-shadow: none; }
+html[class] body :is(.theme-menu,.language-menu) { color: var(--t-text) !important; background: var(--t-panel) !important; border-color: var(--t-border) !important; box-shadow: none !important; }
+html[class] body :is(.theme-option,.language-option) { color: var(--t-text); min-height: 44px; }
+html[class] body :is(.theme-option:hover,.theme-option.active,.language-option:hover,.language-option.active,.mobile-menu a[aria-current='page']) { background: var(--t-soft) !important; }
+html[class] body :is(.theme-option.active .theme-name,.theme-selected,.selected-theme,.selected-language) { color: var(--t-text) !important; }
+html[class] body :is(a,button,input,select,textarea):focus-visible { outline: 2px solid var(--t-accent) !important; outline-offset: 4px; }
+html[class] body .form-heading > p { background: var(--t-subtle) !important; }
+html[class] body :is(.lifecycle-journey::before,.clinical-path::before,.patient-timeline li::after,.clinical-context li::after,.network-teams::before,.network-centre::after,.network-teams span::before,.site-hub::after,.sites-visual::before,.site-branch::before,.support-step::before) { background: var(--t-border) !important; }
+html[class] body .clinical-benefits li::before { color: var(--t-accent); }
+.theme-menu[hidden] { display: none !important; }
+html[class] body :is(.profile-note,.clinical-record-footer,.demo-foot,.visual-foot,.preview-history,.mini-toolbar b,.profile-topline,.demo-top,.visual-topline,.preview-type,.clinical-record-top) { color: var(--scope-muted) !important; }
+html[class] body :is(.btn,.header-cta,.footer-cta-action) { transition: transform .2s ease, box-shadow .2s ease; }
+html[class] body .sample-vial { border-color: var(--t-border); }
+html[class] body .sample-vial::before { background: var(--t-accent); border-color: var(--t-border); }
+html[class] body .sample-vial span { background: var(--t-subtle); }
+html[class] body :is(.nav-toggle,.settings-toggle,.theme-selector,.language-selector) { transition: transform .2s ease, box-shadow .2s ease; }
+
+/* Subtle gradients carry through utility controls and secondary actions. */
+html[class] body :is(.settings-toggle,.nav-toggle,.settings-panel .theme-selector,.settings-panel .language-selector,.theme-option,.language-option,.edit-enquiry) {
+ background: linear-gradient(135deg,var(--t-panel),var(--t-subtle)) !important;
+}
+html[class] body :is(.theme-option:hover,.theme-option.active,.language-option:hover,.language-option.active) {
+ background: linear-gradient(135deg,var(--t-soft),var(--t-subtle)) !important;
+}
+html[class] body .edit-enquiry { padding: 10px 14px; border: 1px solid var(--t-border); border-radius: 8px; color: var(--t-text); }
+
+/* Preserve the original Biosight navy background and untinted artwork. */
+html.theme-biosight body {
+ background:
+  radial-gradient(circle at 18% 18%, rgba(34,124,132,.18), transparent 35%),
+  radial-gradient(circle at 78% 8%, rgba(38,64,110,.22), transparent 40%),
+  linear-gradient(135deg, #050b14 0%, #0b1a2a 55%, #081528 100%) !important;
+}
+html.theme-biosight body::before {
+ background: url('../images/stock/biosight-splash.jpg') center / cover no-repeat;
+ background-blend-mode: normal;
+ opacity: .06;
+}
+
+/* Three-colour button gradients for the alternate themes. */
+html.theme-falcon { --button-gradient: linear-gradient(90deg, #614326 0%, #80592f 50%, #9f713e 100%); --gradient-button-text: #fff5e5; }
+html.theme-falcon-light { --button-gradient: linear-gradient(90deg, #744727 0%, #905b34 50%, #ac7044 100%); --gradient-button-text: #fffaf2; }
+html.theme-pearl { --button-gradient: linear-gradient(90deg, #072d29 0%, #16564d 50%, #2b8073 100%); --gradient-button-text: #ffffff; }
+html.theme-aurora { --button-gradient: linear-gradient(90deg, #261342 0%, #51347d 50%, #8061b8 100%); --gradient-button-text: #ffffff; }
+html.theme-imperial { --button-gradient: linear-gradient(90deg, #3c0d1d 0%, #77263f 50%, #b14f70 100%); --gradient-button-text: #ffffff; }
+html:is(.theme-falcon,.theme-falcon-light,.theme-pearl,.theme-aurora,.theme-imperial) body :is(.btn-primary,.btn-primary:visited,.header-cta,.header-cta:visited,.footer-cta-primary,.footer-cta-primary:visited) {
+ background: var(--button-gradient) !important;
+ color: var(--gradient-button-text) !important;
+}
+html:is(.theme-falcon,.theme-falcon-light,.theme-pearl,.theme-aurora,.theme-imperial) body :is(.btn-primary,.header-cta,.footer-cta-primary) span {
+ color: var(--gradient-button-text) !important;
+}

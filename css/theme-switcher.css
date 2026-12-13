@@ -1,0 +1,64 @@
+/* Each theme supplies a complete palette. Component styling lives in themes.css. */
+:root, html.theme-biosight {
+ --t-button-start: #2fd4a0; --t-button-end: #5de6c6;
+ color-scheme: dark;
+ --t-page: #07121e; --t-panel: #0d1a27; --t-subtle: #142735;
+ --t-text: #e7effa; --t-muted: #a9bdd0; --t-border: #304554;
+ --t-accent: #2fd4a0; --t-on-accent: #0b1a2a; --t-soft: #15382f;
+ --t-preview: #09141f; --t-preview-text: #e7effa; --t-preview-muted: #a9bdd0; --t-preview-border: #304554;
+ --t-shadow: 0 14px 36px rgba(0,0,0,.2); --t-glow: rgba(47,212,160,.1);
+}
+html.theme-falcon {
+ --t-button-start: #2a2118; --t-button-end: #906a38;
+ color-scheme: dark;
+ --t-page: #181411; --t-panel: #261f19; --t-subtle: #352b22;
+ --t-text: #f6eee4; --t-muted: #c8b9a8; --t-border: #594937;
+ --t-accent: #e0b776; --t-on-accent: #fff5e5; --t-soft: #423322;
+ --t-preview: #1c1713; --t-preview-text: #f6eee4; --t-preview-muted: #c8b9a8; --t-preview-border: #594937;
+ --t-shadow: 0 14px 36px rgba(0,0,0,.2); --t-glow: rgba(224,183,118,.1);
+}
+html.theme-falcon-light {
+ --t-button-start: #fff5e7; --t-button-end: #c79c75;
+ color-scheme: light;
+ --t-page: #f4ede3; --t-panel: #fffaf2; --t-subtle: #f0e6d9;
+ --t-text: #33291f; --t-muted: #675847; --t-border: #c9b69f;
+ --t-accent: #8a542c; --t-on-accent: #2e2118; --t-soft: #f0dfcb;
+ --t-preview: #f6eee3; --t-preview-text: #33291f; --t-preview-muted: #675847; --t-preview-border: #c9b69f;
+ --t-shadow: 0 12px 30px rgba(83,58,28,.08); --t-glow: rgba(138,84,44,.08);
+}
+html.theme-pearl {
+ --t-button-start: #e6f4ee; --t-button-end: #69a79e;
+ color-scheme: light;
+ --t-page: #edf3f3; --t-panel: #ffffff; --t-subtle: #e9f1ef;
+ --t-text: #1e3437; --t-muted: #52676b; --t-border: #adbfbd;
+ --t-accent: #176a60; --t-on-accent: #16322e; --t-soft: #e0eeea;
+ --t-preview: #f3f8f7; --t-preview-text: #1e3437; --t-preview-muted: #52676b; --t-preview-border: #adbfbd;
+ --t-shadow: 0 12px 30px rgba(35,74,69,.07); --t-glow: rgba(23,106,96,.08);
+}
+html.theme-aurora {
+ --t-button-start: #eee8fc; --t-button-end: #8c79bd;
+ color-scheme: light;
+ --t-page: #f0f1fb; --t-panel: #ffffff; --t-subtle: #e9ecfb;
+ --t-text: #282b4d; --t-muted: #5c607d; --t-border: #b8b9d4;
+ --t-accent: #5144a3; --t-on-accent: #21152f; --t-soft: #ece9f8;
+ --t-preview: #f5f5fd; --t-preview-text: #282b4d; --t-preview-muted: #5c607d; --t-preview-border: #b8b9d4;
+ --t-shadow: 0 12px 30px rgba(68,61,115,.08); --t-glow: rgba(110,95,190,.1);
+}
+html.theme-imperial {
+ --t-button-start: #fce4eb; --t-button-end: #c56a86;
+ color-scheme: light;
+ --t-page: #f7eef0; --t-panel: #fffbfc; --t-subtle: #f3e4e7;
+ --t-text: #44252e; --t-muted: #78525c; --t-border: #cdaab5;
+ --t-accent: #9c2542; --t-on-accent: #2b0c16; --t-soft: #f4e1e7;
+ --t-preview: #fbf0f2; --t-preview-text: #44252e; --t-preview-muted: #78525c; --t-preview-border: #cdaab5;
+ --t-shadow: 0 12px 30px rgba(105,37,57,.08); --t-glow: rgba(156,37,66,.08);
+}
+.theme-switcher { font-family: inherit; }
+.theme-selector { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 10px; font: inherit; font-size: 14px; border: 1px solid var(--t-border); background: var(--t-subtle); color: var(--t-text); cursor: pointer; }
+.theme-menu { display: none; padding: 8px; border-radius: 12px; border: 1px solid var(--t-border); background: var(--t-panel); box-shadow: var(--t-shadow); }
+.theme-menu.open { display: block; }
+.theme-option { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 10px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--t-text); text-align: start; cursor: pointer; font: inherit; font-size: 14px; }
+.theme-option:hover, .theme-option.active { background: var(--t-soft); }
+.theme-color { width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--t-border); flex-shrink: 0; }
+.theme-name { flex: 1; }
+.theme-selected { font-size: 15px; }

@@ -1,0 +1,148 @@
+:root {
+  --settings-toggle-size: 46px;
+  --settings-toggle-top: 18px;
+  --settings-toggle-right: 20px;
+}
+
+.settings-shell {
+  position: fixed;
+  top: var(--settings-toggle-top);
+  right: var(--settings-toggle-right);
+  z-index: 10001;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  font-family: "Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+html[class*="theme-"] body > .settings-shell {
+  position: fixed;
+  z-index: 10001;
+}
+
+.settings-toggle {
+  width: var(--settings-toggle-size);
+  height: var(--settings-toggle-size);
+  border-radius: 12px;
+  border: 1px solid var(--stroke);
+  background: var(--glass);
+  color: var(--ink-900);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-soft);
+}
+
+.settings-toggle svg {
+  width: 22px;
+  height: 22px;
+}
+
+.settings-panel {
+  min-width: 260px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+  color: var(--ink-900);
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  gap: 14px;
+  backdrop-filter: none;
+}
+
+.settings-panel[hidden] {
+  display: none;
+}
+
+.settings-row {
+  display: grid;
+  gap: 8px;
+}
+
+.settings-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.settings-panel .theme-switcher,
+.settings-panel .language-switcher {
+  position: static;
+  top: auto;
+  right: auto;
+  z-index: auto;
+  font-family: "Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.settings-panel .theme-switcher .theme-dropdown,
+.settings-panel .language-switcher .language-dropdown {
+  position: relative;
+}
+
+.settings-panel .theme-switcher .theme-selector,
+.settings-panel .language-switcher .language-selector {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.settings-panel .theme-switcher .theme-menu,
+.settings-panel .language-switcher .language-menu {
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  min-width: 100%;
+  z-index: 2;
+}
+
+.settings-action {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--stroke);
+  background: var(--glass);
+  color: var(--muted);
+  text-align: left;
+  cursor: not-allowed;
+}
+
+.settings-link {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--stroke);
+  background: var(--glass);
+  color: var(--ink-900);
+  text-decoration: none;
+  font-weight: 600;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.settings-link:hover {
+  border-color: rgba(47, 212, 160, 0.45);
+  background: rgba(47, 212, 160, 0.12);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --settings-toggle-top: 8px;
+    --settings-toggle-right: 8px;
+    --nav-toggle-top: calc(var(--settings-toggle-top) + var(--settings-toggle-size) + 12px);
+    --nav-toggle-offset: var(--settings-toggle-right);
+  }
+
+  .settings-shell {
+    gap: 10px;
+  }
+
+  .settings-panel {
+    width: min(90vw, 280px);
+  }
+}
