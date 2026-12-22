@@ -1,0 +1,27 @@
+/* Arabic: readable shaping, logical spacing and right-to-left workflows.
+   Illustrations, charts and the requested physical footer positions stay intact. */
+html[lang="ar"] body,
+html[lang="ar"] :is(button, input, select, textarea, .settings-shell, .theme-switcher, .language-switcher) {
+  font-family: Tahoma, Arial, sans-serif;
+}
+html[lang="ar"] :is(h1, h2, h3, h4) { line-height: 1.5; letter-spacing: normal; }
+html[lang="ar"] :is(.eyebrow, .hero-eyebrow, .settings-label, .site-eyebrow, .hero-art-label, .cover-category) { letter-spacing: normal; }
+html[dir="rtl"] :is(.theme-option, .language-option, .settings-action) { text-align: start; }
+html[dir="rtl"] .feature-points li { padding-left: 0; padding-inline-start: 18px; }
+html[dir="rtl"] .feature-points li::before { left: auto; inset-inline-start: 0; }
+html[dir="rtl"] .patient-timeline li:not(:last-child)::after { left: auto; inset-inline-start: 16px; }
+html[dir="rtl"] .cover-number { left: auto; inset-inline-start: 20px; }
+html[dir="rtl"] .cta-arrow { transform: scaleX(-1); }
+html[dir="rtl"] .text-link > span { display: inline-block; margin-left: 0; margin-inline-start: 5px; }
+html[dir="rtl"] :is(.profile-chart, .demo-chart) { direction: ltr; }
+html[dir="rtl"] :is(.profile-species, code, .acquisition-order-heading strong) { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] :is(.acquisition-kicker, .patient-kicker, .facility-bird > span:last-child) { unicode-bidi: plaintext; }
+html[dir="rtl"] .price { direction: ltr; justify-content: flex-end; unicode-bidi: isolate; }
+html[dir="rtl"] .price > span { direction: rtl; unicode-bidi: isolate; }
+html[dir="rtl"] #enquiry-summary { text-align: start; unicode-bidi: plaintext; }
+html[dir="rtl"] .site-footer { direction: ltr; }
+html[dir="rtl"] :is(.footer-brand, .footer-legal) { direction: rtl; }
+html[dir="rtl"] .footer-legal { justify-items: end; text-align: left; }
+@media (max-width: 700px) {
+  html[dir="rtl"] .lifecycle-journey::before { left: auto; right: 36px; }
+}

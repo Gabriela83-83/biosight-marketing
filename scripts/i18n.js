@@ -1305,7 +1305,38 @@
         }
     };
 
+    // Keep the original text nodes and attributes so switching language preserves
+    // nested links, icons, line breaks, form values and the exact English copy.
+    function captureCurrentCopy() {
+        var entries = [];
+        var dictionaries = [window.BiosightItalian, window.BiosightArabic];
+        function hasSource(source) {
+            return dictionaries.some(function (dictionary) {
+                return dictionary && Object.prototype.hasOwnProperty.call(dictionary, source);
+            });
+        }
+        var walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
+        var node;
+        while ((node = walker.nextNode())) {
+            if (node.parentElement.closest('script, style, code, [translate="no"]')) continue;
+            var source = node.nodeValue.trim();
+            if (hasSource(source)) {
+                entries.push({ node: node, original: node.nodeValue, source: source });
+            }
+        }
+        document.querySelectorAll('[aria-label], [alt], [placeholder], meta[content]').forEach(function (element) {
+            ['aria-label', 'alt', 'placeholder', 'content'].forEach(function (attribute) {
+                var source = element.getAttribute(attribute);
+                if (source && hasSource(source)) {
+                    entries.push({ node: element, attribute: attribute, original: source, source: source });
+                }
+            });
+        });
+        return entries;
+    }
+
     function I18nManager() {
+        this.currentCopy = captureCurrentCopy();
         this.currentLanguage = 'en';
         this.translations = new Map();
         this.currentTranslation = null;
@@ -1334,6 +1365,12 @@
         }
     };
 
+    I18nManager.prototype.t = function (source) {
+        var dictionary = { it: window.BiosightItalian, ar: window.BiosightArabic }[this.currentLanguage];
+        return dictionary && Object.prototype.hasOwnProperty.call(dictionary, source)
+            ? dictionary[source] : source;
+    };
+
     I18nManager.prototype.updatePageTranslations = function () {
         if (!this.currentTranslation) return;
         var elements = document.querySelectorAll('[data-i18n]');
@@ -1357,6 +1394,16 @@
                 }
             }
         }.bind(this));
+        this.currentCopy.forEach(function (entry) {
+            var value = entry.original;
+            if (this.currentLanguage === 'it' || this.currentLanguage === 'ar') {
+                value = entry.attribute ? this.t(entry.source) :
+                    entry.original.replace(entry.source, function () { return this.t(entry.source); }.bind(this));
+            }
+            if (entry.attribute) entry.node.setAttribute(entry.attribute, value);
+            else entry.node.nodeValue = value;
+        }.bind(this));
+        document.dispatchEvent(new CustomEvent('biosight:language-change', { detail: this.currentLanguage }));
     };
 
     I18nManager.prototype.getNestedTranslation = function (key) {
@@ -1394,6 +1441,14 @@
         stored = localStorage.getItem(STORAGE_KEY);
     } catch (e) {
         stored = null;
+    }
+    var requested = new URLSearchParams(window.location.search).get('lang');
+    if (requested && i18n.translations.has(requested)) {
+        stored = requested;
+        try { localStorage.setItem(STORAGE_KEY, requested); } catch (e) {}
+        var url = new URL(window.location.href);
+        url.searchParams.delete('lang');
+        window.history.replaceState(null, '', url.href);
     }
     if (stored && i18n.translations.has(stored)) {
         i18n.setLanguage(stored);

@@ -3,7 +3,7 @@
     var LANGS = [
         { id: 'en', label: 'English', code: 'EN' },
         { id: 'it', label: 'Italiano', code: 'IT' },
-        { id: 'ar', label: 'Arabic', code: 'AR' }
+        { id: 'ar', label: 'العربية', code: 'AR' }
     ];
 
     function ensureSwitcher() {
@@ -36,7 +36,9 @@
         }
         var options = document.querySelectorAll('.language-switcher .language-option');
         options.forEach(function (option) {
-            option.classList.toggle('active', option.getAttribute('data-lang') === lang);
+            var active = option.getAttribute('data-lang') === lang;
+            option.classList.toggle('active', active);
+            option.setAttribute('aria-pressed', String(active));
         });
     }
 
@@ -46,6 +48,14 @@
 
         if (!selector || !menu) return;
 
+        selector.setAttribute('aria-expanded', 'false');
+        selector.setAttribute('aria-controls', 'language-menu');
+        menu.id = 'language-menu';
+        menu.setAttribute('role', 'group');
+        function closeMenu() {
+            menu.classList.remove('open');
+            selector.setAttribute('aria-expanded', 'false');
+        }
         menu.innerHTML = '';
         LANGS.forEach(function (lang) {
             var btn = document.createElement('button');
@@ -55,6 +65,8 @@
 
             var name = document.createElement('span');
             name.className = 'lang-name';
+            name.lang = lang.id;
+            name.dir = 'auto';
             name.textContent = lang.label;
 
             var code = document.createElement('span');
@@ -74,20 +86,28 @@
                     // ignore
                 }
                 updateUI(lang.id);
-                menu.classList.remove('open');
+                closeMenu();
+                selector.focus();
             });
 
             menu.appendChild(btn);
         });
 
         selector.addEventListener('click', function () {
-            menu.classList.toggle('open');
+            var open = menu.classList.toggle('open');
+            selector.setAttribute('aria-expanded', String(open));
         });
 
-        document.addEventListener('click', function (event) {
-            if (!container.contains(event.target)) {
-                menu.classList.remove('open');
+        container.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && menu.classList.contains('open')) {
+                event.preventDefault();
+                event.stopPropagation();
+                closeMenu();
+                selector.focus();
             }
+        });
+        document.addEventListener('click', function (event) {
+            if (!container.contains(event.target)) closeMenu();
         });
     }
 
@@ -97,15 +117,7 @@
             buildMenu(switcher);
         }
 
-        var stored = null;
-        try {
-            stored = localStorage.getItem(STORAGE_KEY);
-        } catch (e) {
-            stored = null;
-        }
-        if (stored) {
-            updateUI(stored);
-        }
+        updateUI(window.i18n ? window.i18n.getCurrentLanguage() : 'en');
     }
 
     if (document.readyState === 'loading') {

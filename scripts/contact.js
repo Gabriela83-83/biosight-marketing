@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  function t(source) { return window.i18n ? window.i18n.t(source) : source; }
   var form = document.getElementById('contact-form');
   var preview = document.getElementById('enquiry-preview');
   var summary = document.getElementById('enquiry-summary');
@@ -12,7 +13,7 @@
     var message = String(fields.get('message') || '').trim();
     if (!name || !message) {
       var invalid = document.getElementById(!name ? 'contact-name' : 'contact-message');
-      invalid.setCustomValidity('Please enter ' + (!name ? 'your name.' : 'a message.'));
+      invalid.setCustomValidity(t(!name ? 'Please enter your name.' : 'Please enter a message.'));
       invalid.reportValidity();
       invalid.addEventListener('input', function clearError() {
         invalid.setCustomValidity('');
@@ -21,19 +22,26 @@
       return;
     }
     var lines = [
-      'Biosight enquiry — draft, not sent',
+      t('Biosight enquiry — draft, not sent'),
       '',
-      'Name: ' + name,
-      'Email: ' + String(fields.get('email')).trim()
+      t('Name: ') + name,
+      t('Email: ') + String(fields.get('email')).trim()
     ];
     var organisation = String(fields.get('organisation') || '').trim();
-    if (organisation) lines.push('Organisation: ' + organisation);
-    lines.push('Topic: ' + fields.get('topic'), '', message);
+    if (organisation) lines.push(t('Organisation: ') + organisation);
+    lines.push(t('Topic: ') + form.elements.topic.selectedOptions[0].textContent, '', message);
     summary.textContent = lines.join('\n');
     status.textContent = '';
     preview.hidden = false;
     preview.focus();
     preview.scrollIntoView({ behavior: 'auto', block: 'nearest' });
+  });
+
+  document.addEventListener('biosight:language-change', function () {
+    preview.hidden = true;
+    summary.textContent = '';
+    status.textContent = '';
+    form.querySelectorAll('input, textarea').forEach(function (field) { field.setCustomValidity(''); });
   });
 
   form.addEventListener('input', function () {
@@ -45,9 +53,9 @@
   document.getElementById('copy-enquiry').addEventListener('click', async function () {
     try {
       await navigator.clipboard.writeText(summary.textContent);
-      status.textContent = 'Draft copied. Your enquiry has not been sent.';
+      status.textContent = t('Draft copied. Your enquiry has not been sent.');
     } catch (error) {
-      status.textContent = 'Copy is unavailable. You can select and copy the draft text above.';
+      status.textContent = t('Copy is unavailable. You can select and copy the draft text above.');
     }
   });
 

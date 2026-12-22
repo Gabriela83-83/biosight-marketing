@@ -22,15 +22,18 @@
   <link rel="stylesheet" href="../css/contact.css?v=pricing-contact-applied-1">
   <link rel="stylesheet" href="../css/language-switcher.css">
   <link rel="stylesheet" href="../css/nav-mobile.css?v=header-logo-6">
-  <script src="../scripts/i18n.js" defer></script>
-  <script src="../scripts/language-switcher.js" defer></script>
+  <script src="../scripts/translations-it.js?v=2" defer></script>
+  <script src="../scripts/translations-ar.js?v=2" defer></script>
+  <script src="../scripts/i18n.js?v=arabic-1" defer></script>
+  <script src="../scripts/language-switcher.js?v=arabic-1" defer></script>
   <script src="../scripts/nav-toggle.js?v=2" defer></script>
   <script src="../scripts/theme-switcher.js?v=7" defer></script>
   <script src="../scripts/settings-panel.js?v=6" defer></script>
-  <script src="../scripts/contact.js" defer></script>
+  <script src="../scripts/contact.js?v=italian-1" defer></script>
   <link rel="stylesheet" href="../css/site-polish.css?v=footer-2">
   <link rel="stylesheet" href="../css/themes.css?v=12">
   <link rel="stylesheet" href="../css/primary-buttons.css?v=1">
+  <link rel="stylesheet" href="../css/rtl.css?v=1">
 </head>
 <body>
   <div class="settings-shell">
@@ -84,10 +87,10 @@
 <div class="contact-intro"><h2>Prepare your enquiry</h2><p>Choose a topic and tell us what you’d like to know. You can review your draft before copying it.</p><div class="email-placeholder"><span class="contact-label">Biosight email</span><span class="pending-value"><span class="pending-label">To be confirmed</span></span><span>A public email address will be added once confirmed.</span></div><div class="contact-art"><span class="contact-falcon" role="img" aria-label="Watercolour illustration of a pale Gyr–Saker hybrid falcon"></span></div></div>
 <div class="enquiry-panel" data-theme-surface="dark"><div class="form-heading"><h2>Write a draft</h2><p id="form-notice">This form prepares a draft in your browser. It does not send an enquiry.</p></div>
 <form id="contact-form" aria-describedby="form-notice">
-          <div class="form-row"><div class="field"><label for="contact-name">Your name</label><input id="contact-name" name="name" autocomplete="name" required maxlength="120" placeholder="Full name"></div><div class="field"><label for="contact-email">Email address</label><input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></div></div>
-          <div class="field"><label for="contact-organisation">Organisation <span>(optional)</span></label><input id="contact-organisation" name="organisation" autocomplete="organization" maxlength="160" placeholder="Team, centre or organisation"></div>
+          <div class="form-row"><div class="field"><label for="contact-name">Your name</label><input id="contact-name" dir="auto" name="name" autocomplete="name" required maxlength="120" placeholder="Full name"></div><div class="field"><label for="contact-email">Email address</label><input id="contact-email" dir="ltr" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></div></div>
+          <div class="field"><label for="contact-organisation">Organisation <span>(optional)</span></label><input id="contact-organisation" dir="auto" name="organisation" autocomplete="organization" maxlength="160" placeholder="Team, centre or organisation"></div>
           <div class="field"><label for="contact-topic">What would you like to discuss?</label><select id="contact-topic" name="topic" required><option value="" selected disabled>Select a topic</option><option>Pricing &amp; billing</option><option>General question</option></select></div>
-          <div class="field"><label for="contact-message">Your message</label><textarea id="contact-message" name="message" rows="5" maxlength="3000" required placeholder="What would you like to know about Biosight?"></textarea></div>
+          <div class="field"><label for="contact-message">Your message</label><textarea id="contact-message" dir="auto" name="message" rows="5" maxlength="3000" required placeholder="What would you like to know about Biosight?"></textarea></div>
           <div class="form-footer"><button class="btn btn-primary" type="submit">Prepare draft <svg class="cta-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p>You can review, copy and edit the draft. Nothing is sent.</p></div>
         </form>
 <section class="enquiry-preview" id="enquiry-preview" aria-labelledby="preview-title" hidden tabindex="-1"><h3 id="preview-title">Your enquiry draft</h3><p>This draft has not been sent.</p><pre id="enquiry-summary"></pre><div class="preview-actions"><button class="btn btn-secondary" id="copy-enquiry" type="button">Copy draft</button><button class="edit-enquiry" id="edit-enquiry" type="button">Edit draft</button></div><p class="copy-status" id="copy-status" role="status" aria-live="polite"></p></section></div></section></main>
