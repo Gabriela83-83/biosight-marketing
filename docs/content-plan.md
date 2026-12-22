@@ -1,10 +1,10 @@
-# BioSight content plan
+# Biosight content plan
 
 ## Agreed direction
 
-BioSight is specialist software for falconers and avian care teams. Keep the
+Biosight is specialist software for falconers and avian care teams. Keep the
 existing site, six themes, falcon illustrations and approved button styling.
-Tutorials is the place to see BioSight in action. Remove demo requests as a
+Tutorials is the place to see Biosight in action. Remove demo requests as a
 marketing CTA; do not offer a personal walkthrough as a fallback.
 
 ## Pass 1: Home, shared navigation and Tutorials
@@ -13,11 +13,11 @@ marketing CTA; do not offer a personal walkthrough as a fallback.
   BS-024 sample record on Home.
 - Use one useful action per lifecycle stage. Remove the repeated connected-record
   diagram and separate clinical preview. Replace the operations cards with one
-  paragraph naming the people BioSight serves. Remove the closing demo panel.
-- While no video is playable, Home's main button is **Explore BioSight**, linking
+  paragraph naming the people Biosight serves. Remove the closing demo panel.
+- While no video is playable, Home's main button is **Explore Biosight**, linking
   to `features.html`; the quiet link is **View upcoming tutorials**, linking to
   `tutorials.html#upcoming-tutorials`.
-- Tutorials remains a dedicated **BioSight video library** with the six existing
+- Tutorials remains a dedicated **Biosight video library** with the six existing
   workflow categories and individual cards; the concise topic list is superseded.
 - Give each card a task-based title and one sentence explaining what the viewer
   will learn. Unuploaded recordings show a small **Coming soon** label and no play
@@ -27,9 +27,9 @@ marketing CTA; do not offer a personal walkthrough as a fallback.
 - Available recordings get a playable video with accessible controls, keyboard
   operation and space for verified duration, captions and transcript. Populate
   those details from the recording; do not publish empty controls or links.
-- Feature **Getting started with BioSight** at the top once that recording is
+- Feature **Getting started with Biosight** at the top once that recording is
   ready, moving its existing card rather than duplicating the video.
-- Until the first recording is live, Home keeps **Explore BioSight** →
+- Until the first recording is live, Home keeps **Explore Biosight** →
   `features.html` and **View upcoming tutorials** →
   `tutorials.html#upcoming-tutorials`.
 - Once any video is live, change Home's main button to **Watch a tutorial** and
@@ -77,7 +77,7 @@ promises have been added.
 - Features links to **View upcoming tutorials** because the live Tutorials page
   has no playable recording. The separate card-library proposal is still a
   preview awaiting review; this pass does not publish it.
-- Home's current **Explore BioSight** / **View upcoming tutorials** actions and
+- Home's current **Explore Biosight** / **View upcoming tutorials** actions and
   future **Watch a tutorial** publication rules are unchanged.
 
 ### Navigation and old Solutions routes
@@ -149,10 +149,10 @@ pass; translation of all marketing copy remains a separate task.
 
 ## About: confirmed facts for the later pass
 
-We built BioSight because we couldn't find one place for falconers to keep a
+We built Biosight because we couldn't find one place for falconers to keep a
 bird's full history. Russ builds the app. Gabriela leads the website and its
 design. The story must reflect both contributions. Do not present Gabriela's
-role as incidental or imply that Russ alone created the whole BioSight project.
+role as incidental or imply that Russ alone created the whole Biosight project.
 
 Keep their roles clear, describe the origin in their shared voice, and connect
 values to practical decisions rather than repeating the product workflow list.
@@ -197,7 +197,7 @@ historical record, not the current Tutorials layout.
 
 | Workflow category | Card title | What the viewer will learn |
 | --- | --- | --- |
-| Getting started | Getting started with BioSight | Learn how to find a bird and navigate its record. |
+| Getting started | Getting started with Biosight | Learn how to find a bird and navigate its record. |
 | Breeding & incubation | Follow an egg from parentage to hatch | Learn how to review parentage, record incubation checks and add hatch outcomes. |
 | Bird records & husbandry | Record feeding, weights and observations | Learn how to add daily care entries to a bird's record. |
 | Enclosures & environment | Review enclosures and bird movements | Learn how to check occupancy, follow movements and review environmental profiles. |
@@ -241,14 +241,14 @@ its layout rules in `css/about.css`. The earlier preview and screenshots in
 All six themes, existing typography, the peregrine illustration, shared
 navigation and simple closing Contact link are retained.
 
-1. **Why we built BioSight**: keep the approved shared origin story verbatim,
+1. **Why we built Biosight**: keep the approved shared origin story verbatim,
    including the weight/feeding-history handover example. No separate purpose
    section or feature list.
-2. **The people behind BioSight**: matching cards and equal space. Russ’s approved
+2. **The people behind Biosight**: matching cards and equal space. Russ’s approved
    profile is unchanged, including his software engineering, falconry and wildlife
    conservation details. Gabriela’s final profile reads:
 
-   “Gabriela designs and builds the BioSight website. She explains what the app
+   “Gabriela designs and builds the Biosight website. She explains what the app
    does and shows how it can fit into the day-to-day work of falconers and care
    teams.”
 
@@ -305,7 +305,7 @@ Decisions needed before implementation:
    wording/amount for any separate charge.
 3. VAT treatment and confirmed renewal/cancellation terms; support/setup scope
    before making any inclusion promises.
-4. The verified BioSight email address to publish.
+4. The verified Biosight email address to publish.
 5. Whether the implemented Contact page remains draft-only at launch. A real
    sending route requires a separate implementation decision; none is implied by
    reviewing the preview.
@@ -326,10 +326,10 @@ values are still bracketed placeholders, not confirmed facts:
 - Health: `[included, separate or quoted on enquiry]`.
 - VAT: `[confirmed wording]`.
 - Renewal/cancellation/support: `[confirmed details]`.
-- Email: `[monitored BioSight address]`.
+- Email: `[monitored Biosight address]`.
 
 The repository contains only the explicitly fictional `hello@biosight.example`,
-not a verified public BioSight address. Do not create an email link to that
+not a verified public Biosight address. Do not create an email link to that
 placeholder, assume unlimited usage, choose Health inclusion or invent VAT,
 renewal, cancellation or support terms.
 
@@ -340,7 +340,7 @@ availability beside the prices, retain Features for product detail, and link
 
 The contact decision is now explicit: once a monitored public email is confirmed,
 use the short pricing/general-enquiry introduction, visible address and an
-**Email BioSight** mailto link. Remove the draft form and its `contact.js` script
+**Email Biosight** mailto link. Remove the draft form and its `contact.js` script
 reference from the live Contact page. Check remaining references before deleting
 any shared file: the historical interactive Contact preview still uses that
 script. No email is to be sent by the assistant as part of link verification.
@@ -371,7 +371,7 @@ Contact now uses the concise pricing/general-enquiry copy and two topics, with a
 labelled blank email space. Removed the fictional email and demo wording.
 
 Because a monitored email is still unconfirmed, the draft form and its existing
-`contact.js` reference remain. No **Email BioSight** link has been created with a
+`contact.js` reference remain. No **Email Biosight** link has been created with a
 missing or fictional recipient. The script remains unchanged. Update the email
 space and remove the form/script reference once the real address is supplied,
 then add the verified mailto link.
@@ -401,12 +401,12 @@ inert: populate it only when a real recording, verified duration, captions and
 transcript are available. Give the player an accessible label and preserve the
 card's permanent ID. Hosting remains undecided.
 
-Home is unchanged: **Explore BioSight** → `features.html` and **View upcoming
+Home is unchanged: **Explore Biosight** → `features.html` and **View upcoming
 tutorials** → `tutorials.html#upcoming-tutorials`. The latter target now supports
 keyboard focus. When the first real recording is playable, change the Home main
 button to **Watch a tutorial** → that published card's section, and its secondary
 link to **Explore features** → `features.html`. Do not switch early or link to an
-unuploaded recording. Feature **Getting started with BioSight** at the top once
+unuploaded recording. Feature **Getting started with Biosight** at the top once
 that recording is ready, moving its card rather than duplicating it.
 
 Verification: all six cards, labels and summaries match the approved preview;
@@ -420,11 +420,11 @@ Home's file hash is unchanged; no JavaScript errors were observed.
 
 The owners requested publication of Getting started with accessible playback,
 actual duration, supplied captions and supplied transcript. No recording,
-caption file or transcript was found in the BioSight workspace for this request;
+caption file or transcript was found in the Biosight workspace for this request;
 file locations or attachments are required before publication and playback tests.
 
 Do not fabricate a video source, duration, captions or transcript. Keep all six
-cards marked Coming soon and keep Home's current Explore BioSight / View upcoming
+cards marked Coming soon and keep Home's current Explore Biosight / View upcoming
 tutorials actions until the actual recording plays successfully. Then feature
 `#getting-started`, retain Coming soon on the other five cards, and change Home
 to Watch a tutorial → `tutorials.html#getting-started`, with Explore features as

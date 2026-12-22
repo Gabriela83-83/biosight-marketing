@@ -1,6 +1,6 @@
-# BioSight marketing website
+# Biosight marketing website
 
-The marketing website for BioSight, avian management software for falconers and avian care teams.
+The marketing website for Biosight, avian management software for falconers and avian care teams.
 
 Built with HTML, CSS and vanilla JavaScript. No build step or package installation is required.
 
